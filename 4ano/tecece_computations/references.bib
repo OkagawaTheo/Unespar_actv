@@ -1,0 +1,407 @@
+% ==================================================================================================================
+% ARQUIVO DE REFERÊNCIAS BIBLIOGRÁFICAS PARA O SEU TCC
+%
+% ATENÇÃO:
+%
+% Este é o arquivo que você utilizará para indicar os dados para as referências bibliográficas do seu TCC.
+%
+% As referências apresentadas neste arquivo são exemplos didáticos para auxiliar 
+% a elaboração do Trabalho de Conclusão de Curso.
+%
+% Utilize estes exemplos como modelos para cadastrar as referências utilizadas em seu próprio trabalho.
+%
+% Para excluir a visualização dos exemplos da seção "REFERÊNCIAS" do seu TCC, basta remover os links que estão no arquivo main.tex.
+%
+% Antes da entrega final do TCC, mantenha neste 
+% arquivo somente as referências efetivamente utilizadas no texto.
+
+%==================================================================================================================
+
+% Exemplos utilizados neste template:
+
+% ==================================================================================================================
+% 1 - Livro inteiro 
+% ==================================================================================================================
+
+% ------------------------------------------------------------------------------------------------------------------
+% 1.1 - Livro inteiro com apenas um autor.
+% ------------------------------------------------------------------------------------------------------------------
+@book{Wazlawick2022,
+  author    = {Wazlawick, Raul S.},
+  title = {Metodologia de pesquisa para ciência da computação},
+  edition   = {3},
+  year      = {2022},
+  address   = {Rio de Janeiro},
+  publisher = {LTC},
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 1.2 - Livro inteiro com mais de um autor (entre os dados de cada autor dever haver um “and”).
+% ------------------------------------------------------------------------------------------------------------------
+@book{Pressman2021,
+  author    = {Pressman, Roger S. and Maxim, Bruce R.},
+  title     = {Engenharia de software: uma abordagem profissional},
+  edition   = {9},
+  year      = {2021},
+  address   = {Porto Alegre},
+  publisher = {AMGH}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 1.3 - Livro inteiro com (organizador(es) ou editor(es).
+% ------------------------------------------------------------------------------------------------------------------
+@book{tucker2004,
+  editor    = {Tucker, Allen B.},
+  title     = {Computer science handbook},
+  edition   = {2},
+  publisher = {CRC},
+  address   = {Boca Raton},
+  year      = {2004},
+  isbn      = {9781584883609}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 1.4 - Livro inteiro de um único autor acessado pela internet
+% ------------------------------------------------------------------------------------------------------------------
+@misc{skiena2020,
+  author       = {Skiena, Steven S.},
+  title        = {The algorithm design manual},
+  edition      = {3},
+  address      = {Cham},
+  publisher    = {Springer},
+  year         = {2020},
+  url           =   {https://link.springer.com/book/10.1007/978-3-030-54256-6},
+  urlaccessdate = {20 jul. 2026}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% Observação: Para os demais casos (de livros inteiros), acessados pela internet utilize os modelos anteriores e
+% acrescente os campos abaixo com as seguintes informações:
+% url = {https://…}. 
+% urlaccessdate = { dia mês abreviado. ano} tal como consta no item 1.4 acima.
+% ------------------------------------------------------------------------------------------------------------------
+
+
+% ==================================================================================================================
+% 2 - Capítulo ou parte de livro 
+% ==================================================================================================================
+
+% Observações:
+
+% Para as referências de capítulos ou partes de livros, ao final da referência é necessário informar dados complementares.
+
+% Boas práticas:
+
+% - Para referência de um capítulo de livro, ao final indique o número do capítulo, como no exemplo 2.1 abaixo.
+
+% - Para referência de uma parte de um capítulo, ao final da referência indicar somente as páginas, como no exemplo 2.2 abaixo.
+
+% - Para referência de vários capítulos de um mesmo livro, faça uma referência para cada capítulo.
+
+% Vejam os exemplos abaixo:
+
+% ------------------------------------------------------------------------------------------------------------------
+% 2.1 - Capítulo de livro cujo autor também é o autor do livro inteiro
+% ------------------------------------------------------------------------------------------------------------------
+@incollection{sommerville2011requisitos1, 
+  author = {Sommerville, Ian},
+  title = {Engenharia de requisitos}, 
+  booktitle = {Engenharia de Software}, 
+  edition = {9}, 
+  address = {São Paulo}, 
+  publisher = {Pearson}, 
+  year = {2011}, 
+  chapter = {4}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 2.2 - Parte de um capítulo de livro cujo autor da parte também é o autor do livro inteiro
+% ------------------------------------------------------------------------------------------------------------------
+@incollection{sommerville2011requisitos2, 
+  author = {Sommerville, Ian},
+  title = {Engenharia de requisitos}, 
+  booktitle = {Engenharia de Software}, 
+  edition = {9}, 
+  address = {São Paulo}, 
+  publisher = {Pearson}, 
+  year = {2011}, 
+  pages = {57-59}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 2.3 - Capítulo de livro cujo autor da parte não é o autor do livro (livro com editor, organizador ou outro tipo de responsável
+% ------------------------------------------------------------------------------------------------------------------
+@incollection{knuth2004algorithms,
+  author    = {Knuth, Donald E.},
+  title     = {Algorithms and data structures},
+  booktitle = {Computer science handbook},
+  editor    = {Tucker, Allen B.},
+  edition   = {2},
+  publisher = {CRC},
+  address   = {Boca Raton},
+  year      = {2004},
+  chapter = {4},
+  pages     = {1--20}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 2.4 Capítulo de livro cujo autor da parte também é o autor do livro todo e que foi ACESSADO VIA  INTERNET
+% ------------------------------------------------------------------------------------------------------------------
+@incollection{skiena2020intro,
+  author    = {Skiena, Steven S.},
+  title     = {Introduction to algorithm design},
+  booktitle = {The algorithm design manual},
+  edition   = {3},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2020},
+  pages     = {1--18},
+  url       = {https://sureshcseit.wordpress.com/wp-content/uploads/2021/04/skienathealgorithmdesignmanual.pdf},
+  urlaccessdate = {05 jul. 2026}
+}
+% ------------------------------------------------------------------------------------------------------------------
+% Observação: Para os demais casos (de capítulos e de partes de livros) acessados pela internet utilize os modelos anteriores
+% acrescente os campos abaixo com as seguintes informações:
+% url = {https://…}. 
+% urlaccessdate = { dia mês abreviado. ano} tal como consta no item 2.4 acima.
+
+% ------------------------------------------------------------------------------------------------------------------
+
+
+% ==================================================================================================================
+% 3 - Trabalhos de Conclusão de Curso (Tese de Doutorado / Dissertação de Mestrado / TCC de Graduação)
+% ==================================================================================================================
+
+% ------------------------------------------------------------------------------------------------------------------
+% 3.1 - Tese de Doutorado
+% ------------------------------------------------------------------------------------------------------------------
+@phdthesis{oliveira2020,
+  author  = {Oliveira, Maria Fernanda},
+  title   = {Modelos computacionais de testes para avaliação de interfaces acessíveis},
+  subtitle = {},
+  year    = {2020},
+  type    = {Doutorado em Ciência da Computação},
+  school  = {Universidade Federal do Paraná},
+  address = {Curitiba}
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 3.2 - Dissertação de Mestrado
+% ------------------------------------------------------------------------------------------------------------------
+@mastersthesis{silva2023,
+author    = {Silva, João Carlos},
+  title     = {Avaliação de interfaces educacionais sob a perspectiva da interação humano-computador},
+  year      = {2023},
+  school    = {Universidade Estadual de Londrina},
+  address   = {Londrina},
+  type      = {Mestrado em Ciência da Computação}  
+}
+
+% ------------------------------------------------------------------------------------------------------------------
+% 3.3 - Trabalho de Conclusão de Curso de Graduação
+% ------------------------------------------------------------------------------------------------------------------
+@monography{souza2023,
+  author  = {Souza, Gabriel Henrique},
+  title   = {Aplicação de aprendizado de máquina para detecção de anomalias em redes de computadores},
+  school  = {Universidade Tecnológica Federal do Paraná},
+  address = {Curitiba},
+  year    = {2023},
+  type    = {Bacharelado em Ciência da Computação}
+}
+
+% ==================================================================================================================
+% 4 - Norma Técnica
+% ==================================================================================================================
+@misc{iso29148,
+  author      = {{INTERNATIONAL ORGANIZATION FOR STANDARDIZATION} and {INTERNATIONAL ELECTROTECHNICAL COMISSION} and {INSTITUTE OF ELECTRICAL AND ELECTRONICS ENGINEERS}},
+  title       = {ISO/IEC/IEEE 29148:2018: Systems and software engineering --- life cycle processes --- requirements engineering},
+  year        = {2018},
+  address     = {Geneva},
+  publisher   = {ISO}
+}
+
+% ==================================================================================================================
+% 5 - Relatório técnico
+% ==================================================================================================================
+
+@techreport{inep2025,
+  author      = {{INSTITUTO NACIONAL DE ESTUDOS  E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA}},
+  title       = {Censo da Educação Superior 2024},
+  institution = {Ministério da Educação},
+  year        = {2025},
+  address     = {Brasília}
+}
+
+% ==================================================================================================================
+% 6 - Legislação
+% ==================================================================================================================
+@misc{brasillei2018,
+  author = {BRASIL},
+  title = {{Lei geral de proteção de dados pessoais (Lei nº 13.709/2018)}},
+  year = {2018},
+  url = {https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm},
+  urlaccessdate = {05 jul. 2026}
+}
+% ==================================================================================================================
+% 7 - Página da Internet
+% ==================================================================================================================
+@misc{dadosabertos2026,
+  author = {{BRASIL}},
+  title  = {Portal brasileiro de dados abertos},
+  year   = {2026},
+  url    = {https://www.dados.gov.br.   Acesso em: 20 jul. 2026},
+  urlaccessdate = {20 jul. 2026}
+}
+  
+
+% ==================================================================================================================
+% 8 - Artigo
+% ==================================================================================================================
+@article{sauvola2024ai,
+ author = {Sauvola, Jaakko and Tarkoma, Sasu and Klemettinen, Mika and Riekki, Jukka and Doermann, David},
+ title = {Future of software development with generative {AI}},
+ subtitle = {},
+ journal = {Automated Software Engineering}, 
+  year = {2024}, 
+  volume = {31}, 
+  number = {26}, 
+  doi = {10.1007/s10515-024-00426-z}, 
+  urlaccessdate = {17 jul. 2026}
+}
+
+% ==================================================================================================================
+% 9 - Trabalho Publicado em Evento
+% ==================================================================================================================
+@inproceedings{goncalves2024secrocr,
+  author    = {{GONÇALVES}, Eduardo Santos and Malcher, Paulo and Moraes, Laura O. and Viana, Davi and Santos, Rodrigo Pereira dos},
+  title     = {{SECO-RCR}: A Tool to manage requirements change in software ecosystems},
+  booktitle = {SIMPÓSIO BRASILEIRO DE ENGENHARIA DE SOFTWARE (SBES), 38.},
+  year      = {2024},
+  address   = {Curitiba},
+  publisher = {Sociedade Brasileira de Computação},
+  pages     = {782--788},
+  doi       = {10.5753/sbes.2024.3606},
+  urlaccessdate = {11 jul. 2026}
+}
+
+% ==================================================================================================================
+
+% Dados para a referência da tabela utilizada no exemplo
+
+@book{IBGE2024PNADTIC,
+	author    = {{INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA}},
+	title     = {Pesquisa Nacional por Amostra de Domicílios Contínua: acesso à Internet e à televisão e posse de telefone móvel celular para uso pessoal 2023},
+	address   = {Rio de Janeiro},
+	publisher = {IBGE},
+	year      = {2024},
+	url       = {https://biblioteca.ibge.gov.br/visualizacao/livros/liv102107_informativo.pdf},
+	urlaccessdate  = {23 jul. 2026}
+}
+@misc{LangTechIMRAD2026,
+	author  = {{LANGTECH}},
+	title   = {The IMRaD Structure},
+	year    = {2026},
+	url     = {https://langtech.jp/ai-writing/en/02-structure/01-imrad/},
+	urlaccessdate = {22 jul. 2026}
+}
+
+% ==================================================================================================================
+% Acrescente a partir daqui as referências bibliográricas do seu TCC:
+
+
+@book{hilbert1928,
+  author    = {Hilbert, David and Ackermann, Wilhelm},
+  title     = {Grundz{\"u}ge der theoretischen Logik},
+  publisher = {Springer-Verlag},
+  address   = {Berlin},
+  year      = {1928}
+}
+
+@article{godel1931,
+  author  = {G{\"o}del, Kurt},
+  title   = {{\"U}ber formal unentscheidbare S{\"a}tze der {P}rincipia {M}athematica und verwandter {S}ysteme {I}},
+  journal = {Monatshefte f{\"u}r Mathematik und Physik},
+  volume  = {38},
+  number  = {1},
+  pages   = {173--198},
+  year    = {1931},
+  doi     = {10.1007/BF01700656}
+}
+
+@article{turing1936,
+  author  = {Turing, Alan Mathison},
+  title   = {On Computable Numbers, with an Application to the {Entscheidungsproblem}},
+  journal = {Proceedings of the London Mathematical Society},
+  volume  = {42},
+  number  = {1},
+  pages   = {230--265},
+  year    = {1936},
+  doi     = {10.1112/plms/s2-42.1.230}
+}
+
+@article{hartmanis1965,
+author = {Hartmanis, Juris and Stearns, R.},
+year = {1965},
+month = {05},
+pages = {285-285},
+title = {On the Computational Complexity of Algorithms},
+volume = {117},
+journal = {Transactions of The American Mathematical Society - TRANS AMER MATH SOC},
+doi = {10.2307/1994208}
+}
+
+@article{church1936,
+  author  = {Church, Alonzo},
+  title   = {An Unsolvable Problem of Elementary Number Theory},
+  journal = {American Journal of Mathematics},
+  volume  = {58},
+  number  = {2},
+  pages   = {345--363},
+  year    = {1936},
+  doi     = {10.2307/2371045}
+}
+
+@techreport{vonneumann1945,
+  author      = {von Neumann, John},
+  title       = {First Draft of a Report on the {EDVAC}},
+  institution = {University of Pennsylvania},
+  address     = {Philadelphia, PA},
+  year        = {1945}
+}
+
+@article{nannicini2017,
+  title={An introduction to quantum computing, without the physics},
+  author={Nannicini, Giacomo},
+  journal={arXiv preprint arXiv:1708.03684},
+  year={2017}
+}
+
+@article{moore1965,
+  author  = {Moore, Gordon E.},
+  title   = {Cramming More Components onto Integrated Circuits},
+  journal = {Electronics},
+  volume  = {38},
+  number  = {8},
+  pages   = {114--117},
+  year    = {1965}
+}
+
+@article{feynman1982,
+  author  = {Feynman, Richard P.},
+  title   = {Simulating Physics with Computers},
+  journal = {International Journal of Theoretical Physics},
+  volume  = {21},
+  number  = {6/7},
+  pages   = {467--488},
+  year    = {1982},
+  doi     = {10.1007/BF02650179}
+}
+
+@book{kaye2007,
+  author    = {Kaye, Phillip and Laflamme, Raymond and Mosca, Michele},
+  title     = {An Introduction to Quantum Computing},
+  publisher = {Oxford University Press},
+  address   = {Oxford},
+  year      = {2007},
+  isbn      = {978-0-19-857049-3}
+}

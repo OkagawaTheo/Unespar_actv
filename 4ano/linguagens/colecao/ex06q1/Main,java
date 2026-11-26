@@ -1,0 +1,13 @@
+package ex06q1;
+
+public class Main {
+    public static void main(String[] args) {
+        Integer anoNascimento = Integer.valueOf(2000);
+        Integer anoAtual = Integer.valueOf(2026);
+
+        if (!anoNascimento.equals(anoAtual)) {
+            Integer idade = Integer.valueOf(anoAtual.intValue() - anoNascimento.intValue());
+            System.out.println("Idade: " + idade);
+        }
+    }
+}

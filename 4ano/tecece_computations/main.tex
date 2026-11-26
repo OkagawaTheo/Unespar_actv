@@ -1,0 +1,239 @@
+\documentclass[
+% -- opções da classe memoir --
+12pt,				% tamanho da fonte
+openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+twoside,			% para impressão em verso e anverso. Oposto a oneside
+a4paper,			% tamanho do papel. 
+% -- opções da classe ccunespar --
+tcc,			
+]{ccunespar}
+
+\usepackage[T1]{fontenc}	% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}	% Codificacao do documento (conversão automática dos acentos)
+\usepackage{graphicx} 		% Inclusão de imagens
+
+\usepackage{csquotes}
+\usepackage{wrapfig}
+
+\usepackage{pdfpages}		
+\usepackage{amsmath}
+\usepackage[portuguese,algoruled,lined,linesnumbered]{algorithm2e}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\usepackage{tikz}
+\graphicspath{{imagens/}}
+
+
+\autor{THEO OKAGAWA RODRIGUES}
+\citacaoautor{RODRIGUES, Theo O}
+
+\titulo{COMPLEXIaaaDADE QUÂNTICA NA RESOLUÇÃO DE PROBLEMAS NP: uma análise sobre intratabilidade computacional e a ruptura do determinismo clássico}
+\tituloingles{Title of the Work}
+
+\palavraschave{primeira palavrachave; segunda palavrachave; terceira palavrachave; quarta palavrachave.}
+\palavraschaveingles{first keyword; second keyword; third keyword; fourth keyword.}
+
+\data{2026}
+
+\orientador{Prof. Dr. Willyan Henrique Pontim Bertolino} 
+
+\membrobancadois{Prof. Me./Dr. Segundo Membro da Banca}
+\instmembrobancadois{Universidade/Instituição do Segundo Membro da Banca}
+
+\membrobancatres{Prof. Me./Dr. Terceiro Membro da Banca}
+\instmembrobancatres{Universidade/Instituição do Terceiro Membro da Banca}
+
+\membrobancaquatro{Prof. Me./Dr. Quarto Membro da Banca}
+\instmembrobancaquatro{Universidade/Instituição do Quarto Membro da Banca}
+
+\diadefesa{\today}
+\makeindex
+
+\begin{document}
+\frenchspacing 
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*
+
+\begin{fichacatalografica}
+	\vspace*{\fill}					% Posição vertical
+	\hrule							% Linha horizontal
+	\begin{center}					% Minipage Centralizado
+	\begin{minipage}[c]{12.5cm}		% Largura
+				
+	\imprimirautor
+	
+	\hspace{0.5cm} \imprimirtitulo  / \imprimirautor. --
+	\imprimirlocal, \imprimirdata-
+					
+	\hspace{0.5cm} \pageref{LastPage} p. : il. (algumas color.) ; 30 cm.\\
+					
+	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+				
+	\hspace{0.5cm}
+	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
+	\imprimirdata.}\\
+				
+	\hspace{0.5cm}
+		1. Palavra-chave1.
+		2. Palavra-chave2.
+		I. Orientador.
+		II. Universidade xxx.
+		III. Faculdade de xxx.
+		IV. Título\\ 			
+				
+	\hspace{8.75cm} CDU 02:141:005.7\\
+				
+	\end{minipage}
+	\end{center}
+	\hrule
+\end{fichacatalografica}
+
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+% \includepdf{folhadeaprovacao_final.pdf}
+\imprimirfolhadeaprovacao
+
+\UNESPARdedicatoria{
+	Dedico este trabalho aos meus pais.
+}
+
+\begin{agradecimentos}
+	Agradeço à ...
+	
+	Agradeço ao ...
+\end{agradecimentos}
+
+\UNESPARepigrafe
+{Deus não joga dados com o universo.\\ Einstein, pare de dizer a Deus o que fazer.}
+{Albert Einstein; Niels Bohr}
+
+% - o tema da pesquisa;
+% - o problema investigado;
+% - os objetivos do trabalho;
+% - a metodologia utilizada;
+% - os principais resultados obtidos;
+% - as conclusões mais relevantes.
+
+\begin{resumo}
+	Coloque o seu resumo aqui (em um único parágrafo).
+\end{resumo}
+
+\begin{Abstract}
+	This is the english abstract. The Abstract in English should be faithful to the Resumo in Portuguese, but not a literal translation.
+\end{Abstract}
+
+% Listas automáticas
+\pdfbookmark[0]{Lista de Figuras}{lof}
+\listoffigures
+\cleardoublepage
+
+\pdfbookmark[0]{LISTA DE QUADROS}{loq}
+\listofquadros
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables
+\cleardoublepage
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+\textual
+\pagestyle{unespar-header} 
+
+\chapter{INTRODUÇÃO}
+
+O desenvolvimento da ciência da computação moderna consolida-se sobre preceitos teóricos e estruturais estabelecidos em meados do século XX. No âmbito teórico, o modelo idealizado por \textbf{Turing} \cite{turing1936} propõe uma máquina restrita a um número finito de estados discretos que processa informação de forma estritamente sequencial. Esta formulação matemática foi crucial para a delimitação das fronteiras do que é computável. Estruturalmente, \textbf{Von Neumann} \cite{vonneumann1945} estabelece a separação física entre a unidade de processamento e a memória, ditando a arquitetura padrão dos computadores modernos. Embora este modelo tenha possibilitado a revolução digital, a constante exigência por poder computacional esbarra nos limites físicos de hardware. Em uma observação empírica, \textbf{Moore} \cite{moore1965} prevê a duplicação do número de transistores em um chip a cada dois anos, uma progressão que colide em um limite físico estrutural, onde a redução contínua dos componentes atinge uma escala suscetível a efeitos quânticos. Diante dessas limitações, a computação quântica emerge com a ruptura de paradigmas, fundamentada na premissa de que a natureza não é clássica e, portanto, sua simulação exige um modelo computacional baseado na mecânica quântica \cite{feynman1982}. 
+
+Diferentemente de computadores clássicos que utilizam bits como unidades lógicas, o processamento quântico utiliza \textit{qubits}, que se valem de propriedades como superposição e emaranhamento para processar informações em espaços de estados exponencialmente maiores \cite{kaye2007}. No entanto, a implementação prática desse potencial esbarra na extrema sensibilidade do hardware quântico a ruídos externos, exigindo processos complexos de medição e correção de erros para preservar a coerência do sistema \cite{nannicini2017}. Compreender a transição entre esses modelos e os obstáculos físicos dessa nova arquitetura torna-se, portanto, o ponto de partida inicial. 
+\clearpage
+
+\chapter{Fundamentação Teórica e Estado da Arte}
+\label{fundamentacao-teorica}
+
+A Ciência da Computação, em sua essência, investiga a natureza fundamental da informação como uma grandeza descritiva do nosso próprio universo. O ato de computar fundamenta-se na premissa de que leis da natureza possam ser codificadas e transpostas para uma sequência finita de passos lógicos e discretos. Neste conceito, Richard Feynman estabelece a proposição que mudaria a trajetória do pensamento computacional, onde a natureza, em sua escala fundamental, não opera sob as leis da mecânica clássica \cite{feynman1982}. Consequentemente, qualquer tentativa de realizar uma simulação exata de sistemas físicos da natureza utilizando uma arquitetura baseada em determinismo binário enfrentaria uma complexidade exponencial de tempo e espaço exigida para mapear, por exemplo, superposições e distribuições reais de probabilidade.
+
+\section{Paradigma da Computação Clássica}
+
+Para a compreensão da quebra de paradigmas proporcionada pela computação quântica, faz-se necessário o entendimento da arquitetura que primeiramente viabilizou a revolução digital, e as razões que a levaram ao seu esgotamento.
+
+\subsection{Números Computáveis e Máquina de Turing}
+
+David Hilbert em 1928 introduziu um conjunto de questões central para a lógica e a filosofia matemática da época, questionando se existia um algoritmo universal capaz de receber qualquer proposição matemática e decidir, de forma mecânica e com passos finitos, sua validade. O questionamento se deu pelo desígnio de formalizar o campo da matemática em um sistema consistente e completo. Esse projeto, denominado como Programa de Hilbert, buscava construir uma base axiomática para a matemática, a fim de eliminar contradições lógicas internas e provar a completude da matemática \cite{hilbert1928}. Para fundamentação de seu projeto, Hilbert propôs três principais pilares para a matemática, sendo:
+
+\begin{enumerate}
+    \item \textbf{Consistência}: a garantia de que o sistema é livre de contradições;
+    \item \textbf{Completude}: a premissa de que toda proposição verdadeira pode ser comprovada a partir de axiomas;
+    \item \textbf{Decidibilidade} (\textit{Entscheidungsproblem}): a existência de um mecanismo puramente mecânico e finito capaz de determinar a validade de qualquer proposição.
+\end{enumerate} 
+Juntamente com Wilhelm Ackermann, Hilbert formalizou a questão da decidibilidade como o Problema da Decisão \cite[p. 112]{hilbert1928}.
+
+Essa estrutura teórica foi diretamente afetada em 1931 pela publicação do Teorema da Incompletude de Kurt Gödel \cite{godel1931}, provando que qualquer sistema formal consistente e recursivamente enumerável capaz de expressar aritmética elementar não pode ser simultaneamente completo e capaz de demonstrar sua validade a partir dos próprios axiomas. Com a refutação da completude e consistência em conjunto, o Problema da Decisão se manteve em aberto.
+
+Na busca de uma solução para o \textit{Entscheidungsproblem}, Alan Turing em 1936 revoluciona a computabilidade ao investigar o conceito e aplicabilidade de ``números computáveis'', definidos pelo autor como aqueles cujas representações decimais podem ser calculadas por meios puramente finitos \cite[p. 230]{turing1936}. O raciocínio original de Turing partiu de uma constatação empírica de que a memória humana, a capacidade de processamento e o armazenamento de informações são necessariamente limitados \cite[p. 231]{turing1936}. Para contornar esta limitação, transferiu o encargo do processamento para o que denominou de \textit{automatic machines} ou \textit{a-machines} \cite[p. 232]{turing1936}, o que posteriormente viria a ser conhecido como Máquina de Turing. 
+
+A notação formal de uma Máquina de Turing determinística se dá pela 7-tupla:
+\begin{equation}
+    M = (Q, \Sigma, \Gamma, \delta, q_0, B, F)
+\end{equation}
+onde:
+\begin{itemize}
+    \item $Q$ é o conjunto finito de estados de controle interno;
+    \item $\Sigma$ é o alfabeto de entrada ($B \notin \Sigma$);
+    \item $\Gamma$ é o alfabeto da fita ($\Sigma \subset \Gamma$);
+    \item $\delta: Q \times \Gamma \rightarrow Q \times \Gamma \times \{L, R\}$ representa as regras da função de transição;
+    \item $q_0 \in Q$ é o estado inicial de processamento;
+    \item $B \in \Gamma \setminus \Sigma$ é o símbolo reservado para célula em branco;
+    \item $F \subseteq Q$ é o conjunto de estados finais ou de aceitação.
+\end{itemize}
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{turingMT.png}
+    \caption{Representação da Máquina de Turing.}
+    \label{fig:maquinaTuring}
+\end{figure}
+\newpage
+Ao demonstrar a existência de problemas indecidíveis, Turing concentrou-se na impossibilidade de prever o comportamento de parada de um algoritmo arbitrário. Em seu modelo, ele provou que é inviável construir uma máquina universal capaz de determinar, em tempo finito, se qualquer outra máquina irá parar (classificada como livre de círculos ou \textit{circle-free}) ou continuar em execução contínua sem produzir resultados (classificada como circular) \cite[p. 233, 247-248]{turing1936}. A insolubilidade desse problema, denominado como o Problema da Parada, implicou diretamente na resposta negativa ao \textit{Entscheidungsproblem} \cite[p. 259]{turing1936}. Uma vez que o comportamento dinâmico de um processo mecânico não pode ser verificado de forma universal e finita, segue-se que também não existe um algoritmo geral capaz de decidir a validade de qualquer proposição matemática.
+
+Simultaneamente, o matemático Alonzo Church obteve uma conclusão idêntica para o problema da decisão de Hilbert utilizando um formalismo fundamentado na definibilidade de funções por conversão lógica, conhecido como Cálculo Lambda \cite{church1936}. A posterior demonstração de equivalência matemática entre a capacidade de computação da fita de Turing e a do Cálculo Lambda revelou que ambos os modelos, embora distintos em sua concepção, definiam os mesmos limites de resolução \cite[p. 263-265]{turing1936}. A convergência desses dois modelos independentes estabeleceu a Tese de Church-Turing, postulando que qualquer processo que seja efetivamente calculável por meios mecânicos na natureza pode ser solucionado por uma Máquina de Turing \cite{turing1936, church1936}.
+
+Em sua forma padrão, o modelo idealizado opera com um controle de estados finitos, uma fita infinita dividida em células discretas e uma função de transição determinística que dita a leitura, escrita e movimentação do cabeçote. Esse modelo também pode ser estendido para Máquinas de Turing Probabilísticas (MTP), nas quais a função de transição seleciona um novo estado a partir de distribuições de probabilidades clássicas, atribuindo números aleatórios entre 0 e 1 nas regras de transição para cada caminho possível \cite[p. 4]{kaye2007}. Essa generalização fundamenta a Tese de Church-Turing Estendida, que afirma que qualquer modelo computacional fisicamente realizável pode ser simulado com eficiência polinomial por uma máquina probabilística clássica \cite[p. 5]{kaye2007}. Sob este limite de eficiência computacional se apoia o paradigma da computação quântica, cujo processamento se baseia em princípios físicos reais como superposição, entrelaçamento e manipulação de amplitudes de probabilidades \cite[p. 5-6]{kaye2007}.
+
+\section{Teoria de Complexidade Computacional Clássica}
+Ao formalizar a Teoria de Computabilidade, Alan Turing E Alonzo Church estabeleceram uma abordagem estritamente qualitativa para determinação de fronteiras do que é computável matematicamente, sem imposição de limites aos recursos utilizados para o processamento. Neste modelo, a fita da Máquina de Turing possui capacidade ilimitada de espaço e a definição da parada de um algoritmo exige apenas que a execução termine em um número finito de passos, independentemente do tempo necessário para tal ser impraticável.
+
+\subsection{Medição de Custo Computacional: tempo e espaço}
+Com a consolidação de computadores digitais, a abordagem qualitativa de Turing e Church demonstrou-se insuficiente para o cálculo real de custo computacional, tratando todos os problemas de forma equivalente e sem considerar recursos utilizados. 
+Diante dessa problemática, Juris Hartmanis e Richard E. Stearns propuseram, em 1965, uma reformulação quantitativa da teoria da computabilidade. Uma função possui complexidade intrínsica à tarefa computacional, a qual pode ser classificada de acordo com a taxa de crescimento dos recursos exigidos para sua resolução em função do tamanho da entrada $n$. Assim, estabelecendo que a dificuldade de medição de uma sequência computacional ou função parte da velocidade que uma máquina de Turing multifita computa os termos de uma sequência\cite{hartmanis1965}.
+Os autores justificam a escolha do modelo computacional por sua proximidade estrutural com a operação de um computador real, no qual o acréscimo de fitas exerce influência direta sobre a velocidade de processamento \cite[p. 285]{hartmanis1965}.
+A partir desse modelo, a noção de complexidade temporal é definida: considerando $T(n)$ uma função computável e monótona não decrescente, tal que $T(n) \geq n/k$ para algum inteiro $k$. Uma sequência binária $\alpha$ é denominada \textit{T-computável} quando existe uma máquina de Turing multifita $T$ capaz de imprimir $n$ primeiros dígitos de $\alpha$ em no máximo $T(n)$ operações \cite{hartmanis1965}.
+O conjunto de todas as sequências \textit{T-computáveis} constitui a \textit{classe de complexidade} $S_t$, sendo $T(n)$ referida como \textit{função de tempo}. A definição impõe duas condições sobre $T(n)$: sua computabilidade, exigida para que a própria função de tempo seja bem definido dentro da teoria, e a restrição $T(n) \geq n/k$, que impede que classes de complexidade vazias sejam admitidas na formalização.
+
+%Definir melhor Tempo e depois Espaço
+
+
+% \section{Complexidade Computacional e Limites de Recursos}
+% \subsection{Classes de Complexidade: P, NP, NP-Completo e Redutibilidade}
+% % Desenvolver: P, NP, Teorema de Cook-Levin e problemas NP-completos.
+
+% \section{Fundamentos da Computação Quântica}
+
+% \subsection{Princípios Físicos da Informação Quântica}
+% % Desenvolver: Espaço de Hilbert, Superposição, Emaranhamento e Incerteza.
+
+% \subsection{Unidades de Informação: Bit versus Qubit}
+% % Desenvolver: Esfera de Bloch, registradores de múltiplos qubits e topologias.
+
+\bibliographystyle{bst/unespar-num-v1.1}
+\bibliography{references}
+\printindex
+
+\end{document}

@@ -1,0 +1,17 @@
+\changetocdepth {4}
+\babel@toc {brazil}{}\relax 
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{INTRODUÇÃO}}{23}{chapter.1}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Fundamentação Teórica e Estado da Arte}}{25}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Paradigma da Computação Clássica}{25}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Números Computáveis e Máquina de Turing}{25}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Teoria de Complexidade Computacional Clássica}{27}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Medição de Custo Computacional: tempo e espaço}{28}{subsection.2.2.1}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{29}{section*.21}%

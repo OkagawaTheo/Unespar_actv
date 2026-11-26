@@ -1,0 +1,13 @@
+{ // Serve pra usar a mesma venv do proj do 3bim fiquei com preguiça de criar outra
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Executar trabalho 4 BIM",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

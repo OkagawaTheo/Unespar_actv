@@ -1,0 +1,57 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem{turing1936}
+\abntrefinfo{Turing}{TURING}{1936}
+{TURING, A.~M. On computable numbers, with an application to the {Entscheidungsproblem}.
+\textbf{Proceedings of the London Mathematical Society}, v.~42, n.~1, p. 230--265, 1936.}
+
+\bibitem{vonneumann1945}
+\abntrefinfo{Neumann}{NEUMANN}{1945}
+{NEUMANN, J. von. \textbf{First Draft of a Report on the {EDVAC}}.
+Philadelphia, PA, 1945.}
+
+\bibitem{moore1965}
+\abntrefinfo{Moore}{MOORE}{1965}
+{MOORE, G.~E. Cramming more components onto integrated circuits.
+\textbf{Electronics}, v.~38, n.~8, p. 114--117, 1965.}
+
+\bibitem{feynman1982}
+\abntrefinfo{Feynman}{FEYNMAN}{1982}
+{FEYNMAN, R.~P. Simulating physics with computers.
+\textbf{International Journal of Theoretical Physics}, v.~21, n.~6/7, p. 467--488, 1982.}
+
+\bibitem{kaye2007}
+\abntrefinfo{Kaye, Laflamme e Mosca}{KAYE; LAFLAMME; MOSCA}{2007}
+{KAYE, P.; LAFLAMME, R.; MOSCA, M. \textbf{An Introduction to Quantum Computing}. Oxford: Oxford University Press, 2007.
+ISBN 978-0-19-857049-3.}
+
+\bibitem{nannicini2017}
+\abntrefinfo{Nannicini}{NANNICINI}{2017}
+{NANNICINI, G. An introduction to quantum computing, without the physics.
+\textbf{arXiv preprint arXiv:1708.03684}, 2017.}
+
+\bibitem{hilbert1928}
+\abntrefinfo{Hilbert e Ackermann}{HILBERT; ACKERMANN}{1928}
+{HILBERT, D.; ACKERMANN, W. \textbf{Grundz{\"u}ge der theoretischen Logik}. Berlin: Springer-Verlag, 1928.}
+
+\bibitem{godel1931}
+\abntrefinfo{G{\"o}del}{G{\"O}DEL}{1931}
+{G{\"O}DEL, K. {\"U}ber formal unentscheidbare s{\"a}tze der {P}rincipia {M}athematica und verwandter {S}ysteme {I}.
+\textbf{Monatshefte f{\"u}r Mathematik und Physik}, v.~38, n.~1, p. 173--198, 1931.}
+
+\bibitem{church1936}
+\abntrefinfo{Church}{CHURCH}{1936}
+{CHURCH, A. An unsolvable problem of elementary number theory.
+\textbf{American Journal of Mathematics}, v.~58, n.~2, p. 345--363, 1936.}
+
+\bibitem{hartmanis1965}
+\abntrefinfo{Hartmanis e Stearns}{HARTMANIS; STEARNS}{1965}
+{HARTMANIS, J.; STEARNS, R. On the computational complexity of algorithms.
+\textbf{Transactions of The American Mathematical Society - TRANS AMER MATH SOC}, v.~117, p. 285--285, 05 1965.}
+
+\end{thebibliography}

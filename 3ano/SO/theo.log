@@ -1,0 +1,48 @@
+Script started on 2025-09-02 15:45:22-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="154" LINES="19"]
+[?2004h]0;okwath@ccomp3-apc: ~/unespar/Unespar_actv/3ano/SO[01;32mokwath@ccomp3-apc[00m:[01;34m~/unespar/Unespar_actv/3ano/SO[00m$ sudo ./relatorio.sh 
+[?2004l
+[sudo] password for theo:  
+=== RELATÓRIO ===
+Data: Tue Sep  2 15:45:31 -03 2025
+Usuario: root
+Hostname: theo@wsl
+
+---
+Exercicio 1
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+
+---
+Exercicio 2
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+
+---
+Exercicio 3
+1) banana
+2) laranja
+3) abacate
+4) sair
+Escolha um numero ou 4 p/sair: 1 4
+[?2004h]0;okwath@ccomp3-apc: ~/unespar/Unespar_actv/3ano/SO[01;32mokwath@ccomp3-apc[00m:[01;34m~/unespar/Unespar_actv/3ano/SO[00m$ [?2004l
+
+exit
+
+Script done on 2025-09-02 15:45:39-03:00 [COMMAND_EXIT_CODE="0"]

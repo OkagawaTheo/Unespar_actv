@@ -1,0 +1,29 @@
+Script started on 2025-09-16 16:26:47-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="96" LINES="31"]
+./scripts.sh
+[?2004lbash: ./scripts.sh: Permission denied
+\[Kchmod +x scripts.sh 
+chmod +x scripts.sh [Kchmod +x scripts.sh [8P./scripts.sh
+[?2004l=== RELATÓRIO ===
+Data: Tue Sep 16 16:27:01 -03 2025
+Usuário: theo
+Hostname: ccomp3-apc
+up 12 minutes
+Digite a senha: 
+Senha correta! Vamos para o palpite.
+Digite seu palpite (1 a 10): 7
+Parabéns, você acertou o número 7!
+Nomes individuais:
+Ana
+Bruno
+Carla
+Times individuais:
+Corinthians
+Flamengo
+Palmeiras
+Exibindo a partir do quarto valor:
+40
+./scripts.sh: line 59: echo 50: command not found
+[?2004l
+exit
+
+Script done on 2025-09-16 16:27:16-03:00 [COMMAND_EXIT_CODE="127"]
