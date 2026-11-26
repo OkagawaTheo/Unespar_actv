@@ -25,56 +25,65 @@ def describe_address(address: Address) -> str:
 
 async def distribute_message(message: bytes) -> None:
     recipients = tuple(clients)
-    print(f"[BROADCAST] enviando para {len(recipients)} cliente(s)", flush=True)
+    delivered_to: list[str] = []
+    failed_for: list[str] = []
 
     for writer in recipients:
         if writer.is_closing():
             continue
+        info = clients.get(writer)
+        name = info.name if info is not None else "desconhecido"
         try:
             writer.write(message)
             await writer.drain()
-        except ConnectionError as error:
-            info = clients.get(writer)
-            name = info.name if info is not None else "desconhecido"
-            print(f"[BROADCAST] falha ao enviar para {name}: {error}", flush=True)
+            delivered_to.append(name)
+        except ConnectionError:
+            failed_for.append(name)
+
+    recipients_text = ", ".join(delivered_to) if delivered_to else "nenhum"
+    bus.trace(
+        f"BROADCAST | enviados={len(delivered_to)} "
+        f"| destinatarios={recipients_text}"
+    )
+    for name in failed_for:
+        bus.trace(f"ERRO_ENVIO | destinatario={name}")
 
 
 async def log_client_connected(data: dict) -> None:
-    print(
-        f"[CHAT] entrou: {data['name']} "
-        f"({describe_address(data['address'])})",
-        flush=True,
+    bus.trace(
+        f"DADOS | usuario={data['name']} "
+        f"| endereco={describe_address(data['address'])}"
     )
 
 
 async def announce_client_connected(data: dict) -> None:
     message = f"*** {data['name']} entrou no chat. ***\n".encode("utf-8")
+    bus.trace(f"ACAO | notificar entrada de {data['name']}")
     await distribute_message(message)
 
 
 async def log_message_received(data: dict) -> None:
-    print(
-        f"[CHAT] mensagem de {data['name']} "
-        f"({describe_address(data['address'])}): {data['text']}",
-        flush=True,
+    bus.trace(
+        f"DADOS | usuario={data['name']} | mensagem={data['text']}"
     )
 
 
 async def forward_message(data: dict) -> None:
     message = f"{data['name']}: {data['text']}\n".encode("utf-8")
+    bus.trace(f"ACAO | encaminhar mensagem de {data['name']}")
     await distribute_message(message)
 
 
 async def log_client_disconnected(data: dict) -> None:
-    print(
-        f"[CHAT] saiu: {data['name']} "
-        f"({describe_address(data['address'])})",
-        flush=True,
+    bus.trace(
+        f"DADOS | usuario={data['name']} "
+        f"| endereco={describe_address(data['address'])}"
     )
 
 
 async def announce_client_disconnected(data: dict) -> None:
     message = f"*** {data['name']} saiu do chat. ***\n".encode("utf-8")
+    bus.trace(f"ACAO | notificar saida de {data['name']}")
     await distribute_message(message)
 
 
@@ -115,6 +124,7 @@ async def handle_client(
         await bus.publish(
             "cliente_conectado",
             {"name": name, "address": address},
+            source="server.handle_client()",
         )
 
         while line := await reader.readline():
@@ -129,6 +139,7 @@ async def handle_client(
                     "address": client_info.address,
                     "text": text,
                 },
+                source="server.handle_client()",
             )
     except (ConnectionError, UnicodeDecodeError) as error:
         print(
@@ -144,6 +155,7 @@ async def handle_client(
                     "name": disconnected_info.name,
                     "address": disconnected_info.address,
                 },
+                source="server.handle_client()",
             )
 
         writer.close()
