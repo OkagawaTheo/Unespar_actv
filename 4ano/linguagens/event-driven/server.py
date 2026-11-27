@@ -19,7 +19,7 @@ bus = EventBus()
 
 def describe_address(address: Address) -> str:
     if address is None:
-        return "endereço desconhecido"
+        return "endereco desconhecido"
     return f"{address[0]}:{address[1]}"
 
 
@@ -113,7 +113,7 @@ async def handle_client(
 
         if prefix != "JOIN" or not separator or not name or len(name) > 30:
             print(
-                f"[CONEXÃO RECUSADA] identificação inválida "
+                f"[CONEXAO RECUSADA] identificacao invalida "
                 f"de {describe_address(address)}",
                 flush=True,
             )
@@ -143,7 +143,7 @@ async def handle_client(
             )
     except (ConnectionError, UnicodeDecodeError) as error:
         print(
-            f"[CONEXÃO] erro com {describe_address(address)}: {error}",
+            f"[CONEXAO] erro com {describe_address(address)}: {error}",
             flush=True,
         )
     finally:
@@ -162,7 +162,7 @@ async def handle_client(
         try:
             await writer.wait_closed()
         except ConnectionError as error:
-            print(f"[CONEXÃO] erro ao fechar: {error}", flush=True)
+            print(f"[CONEXAO] erro ao fechar: {error}", flush=True)
 
 
 async def main() -> None:

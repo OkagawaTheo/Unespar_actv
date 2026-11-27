@@ -47,13 +47,13 @@ class EventBus:
         self,
         event_name: str,
         data: EventData,
-        source: str = "origem não informada",
+        source: str = "origem nao informada",
     ) -> None:
         self._next_event_id += 1
         event_id = self._next_event_id
         self._write_log("")
         self._write_log(
-            f"EVENTO {event_id:04d} | PUBLICAÇÃO "
+            f"EVENTO {event_id:04d} | PUBLICACAO "
             f"| evento={event_name} | origem={source}"
         )
         await self._queue.put((event_id, event_name, data, source))
@@ -94,7 +94,7 @@ class EventBus:
                                 f"| {type(error).__name__}: {error}"
                             )
                         else:
-                            self.trace(f"HANDLER CONCLUÍDO | nome={handler_name}")
+                            self.trace(f"HANDLER CONCLUIDO | nome={handler_name}")
 
                 status = "COM ERROS" if failed_handlers else "OK"
                 self.trace(f"FIM | status={status}")
