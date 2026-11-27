@@ -2,6 +2,12 @@ import asyncio
 from config import IP_LOCAL, PORT
 
 
+def ler_mensagem() -> str:
+    texto = input("> ")
+    print("\033[1A\r\033[2K", end="", flush=True)
+    return texto
+
+
 async def receber_mensagens(leitor: asyncio.StreamReader) -> None:
     while True:
         mensagem = await leitor.readline()
@@ -17,7 +23,7 @@ async def enviar_mensagens(
 ) -> None:
 
     while True:
-        texto = await asyncio.to_thread(input, "> ")
+        texto = await asyncio.to_thread(ler_mensagem)
 
         if texto.strip().lower() == "/sair":
             break
@@ -37,7 +43,8 @@ async def main() -> None:
     escritor.write(f"JOIN:{nome}\n".encode("utf-8"))
     await escritor.drain()
 
-    print("Conectado. Digite /sair para sair.")
+    print(f"\n=== Chat conectado como: {nome} ===")
+    print("Digite /sair para sair.")
 
     recebimento_fila = asyncio.create_task(receber_mensagens(leitor))
 
