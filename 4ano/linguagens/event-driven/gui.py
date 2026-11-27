@@ -223,7 +223,7 @@ class ChatWindow:
             if self.stopping.is_set():
                 return
             if self.server is not None and self.server.poll() is not None:
-                self.events.put(("status", "Servidor não iniciou; consulte o log."))
+                self.events.put(("status", "Servidor não iniciou."))
                 return
             try:
                 self.connection = socket.create_connection(
